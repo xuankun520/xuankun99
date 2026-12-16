@@ -1,14 +1,19 @@
 name: Sales
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
-    schedule:
-    - cron: '2-57/5 * * * *'permissions:
+  schedule:
+    - cron: '2-57/5 * * * *'
+
+permissions:
   contents: write
   pages: write
   id-token: write
+
 concurrency: traffic-sales
+
 jobs:
   publish:
     runs-on: ubuntu-latest
